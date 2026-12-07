@@ -174,7 +174,7 @@ pnpm test
 pnpm build
 ```
 
-> Note: ensure that you have at least Node.js 20.16.0 as well as pnpm 9.6.0 or higher installed on your machine to run the scripts
+> Note: ensure that you have at least Node.js 20.16.0 as well as the pnpm version pinned in `package.json` installed on your machine to run the scripts
 
 6. Send your pull request:
 
