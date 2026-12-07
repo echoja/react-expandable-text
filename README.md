@@ -69,7 +69,7 @@ function MyComponent() {
 ### 사전 준비
 
 1. **Node** 버전 20.x 이상
-2. **pnpm** 설치 (예: `corepack prepare pnpm@latest --activate`)
+2. **pnpm** 설치 (예: `corepack enable pnpm`)
 
 ### 셋업
 
