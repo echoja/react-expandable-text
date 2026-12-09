@@ -23,10 +23,13 @@
           "tailwind"
         ]
       }
-    ]
+    ],
+    "import-notation": "string"
   },
   "plugins": [
     "stylelint-order"
   ],
-  "ignoreFiles": ["**/*.snap"]
+  "ignoreFiles": [
+    "**/*.snap"
+  ]
 }

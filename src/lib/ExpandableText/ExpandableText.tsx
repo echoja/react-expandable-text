@@ -10,6 +10,7 @@ export type ExpandableTextProps = {
 export const ExpandableText: React.FC<ExpandableTextProps> = ({content, lineClamp = 2}) => {
   const pRef = useRef<HTMLParagraphElement>(null);
   const [lineHeight, setLineHeight] = useState<number | null>(null);
+  const [fullHeight, setFullHeight] = useState(0);
   const [expanding, setExpanding] = useState(false);
   const originalRef = useRef<HTMLParagraphElement>(null);
 
@@ -19,6 +20,7 @@ export const ExpandableText: React.FC<ExpandableTextProps> = ({content, lineClam
         return;
       }
       setLineHeight(parseFloat(getComputedStyle(pRef.current).lineHeight));
+      setFullHeight(originalRef.current?.scrollHeight ?? 0);
     });
 
     if (pRef.current) {
@@ -28,12 +30,11 @@ export const ExpandableText: React.FC<ExpandableTextProps> = ({content, lineClam
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [content, lineClamp]);
 
   const maxHeight = lineHeight ? lineHeight * lineClamp : undefined;
 
-  const isOverflown =
-    originalRef.current?.scrollHeight && maxHeight && originalRef.current?.scrollHeight > maxHeight;
+  const isOverflown = maxHeight !== undefined && fullHeight > maxHeight;
 
   const handleButtonClick = () => {
     setExpanding((prev) => !prev);
@@ -52,7 +53,7 @@ export const ExpandableText: React.FC<ExpandableTextProps> = ({content, lineClam
         {content}
         {!isOverflown ? null : !expanding ? (
           <button
-            className="z-1 text-primary absolute bottom-0 right-0 block bg-gradient-to-r from-transparent via-white via-40% to-white pl-8 hover:underline"
+            className="text-primary absolute right-0 bottom-0 z-1 block bg-linear-to-r from-transparent via-white via-40% to-white pl-8 hover:underline"
             onClick={handleButtonClick}>
             더보기
           </button>
