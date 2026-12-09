@@ -5,5 +5,10 @@ allowBuilds:
 minimumReleaseAge: 10080
 
 overrides:
+  # Jest and test-exclude still require vulnerable glob 10/13; 14.0.6 includes the audit fixes.
+  # GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g.
+  # Remove when their upstream dependency ranges resolve patched glob versions.
   'glob@>=10.0.0 <14.0.6': 14.0.6
+  # API Extractor and test-exclude require vulnerable minimatch 10.x.
+  # 11.0.10 also fixes GHSA-3924-r96c-gp9w. Remove when upstream ranges resolve patched versions.
   'minimatch@>=9.0.0 <11.0.10': 11.0.10
