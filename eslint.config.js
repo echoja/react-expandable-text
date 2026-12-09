@@ -19,7 +19,7 @@ export default [
   eslint.configs.recommended,
   ...eslintTS.configs.recommended,
   ...eslintTS.configs.stylistic,
-  ...tailwindPlugin.configs["flat/recommended"],
+  tailwindPlugin.configs.recommended,
   configReactRecommended,
   configReactJSXRuntime,
   configPrettierRecommended,
@@ -37,6 +37,7 @@ export default [
       },
     },
     settings: {
+      tailwindcss: {cssConfigPath: "./src/lib/index.css"},
       react: {
         version: "detect",
       },

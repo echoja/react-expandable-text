@@ -64,6 +64,29 @@ afterEach(() => {
 });
 
 describe("ExpandableText", () => {
+  it("remeasures overflow when the content changes", async () => {
+    let contentHeight = 20;
+    Object.defineProperty(HTMLElement.prototype, "scrollHeight", {
+      configurable: true,
+      get() {
+        return contentHeight;
+      },
+    });
+
+    const {rerender} = render(<ExpandableText content="Short text" />);
+    expect(screen.queryByRole("button", {name: "더보기"})).not.toBeInTheDocument();
+
+    contentHeight = 80;
+    rerender(<ExpandableText content="Long text that exceeds the collapsed height" />);
+    expect(await screen.findByRole("button", {name: "더보기"})).toBeInTheDocument();
+
+    contentHeight = 20;
+    rerender(<ExpandableText content="Short text again" />);
+    await waitFor(() => {
+      expect(screen.queryByRole("button", {name: "더보기"})).not.toBeInTheDocument();
+    });
+  });
+
   it("toggles between collapsed and expanded states when content exceeds clamp", async () => {
     render(
       <ExpandableText
