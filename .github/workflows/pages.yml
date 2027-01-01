@@ -26,7 +26,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: echoja-react-expandable-text-linux
+    runs-on: ubuntu-latest
     steps:
       - name: Cancel Workflow Action
         uses: styfle/cancel-workflow-action@0.13.1
