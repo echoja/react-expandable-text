@@ -26,7 +26,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: echoja-react-expandable-text-linux
+    runs-on: ubuntu-latest
     steps:
       - name: Cancel Workflow Action
         uses: styfle/cancel-workflow-action@0.13.1
@@ -64,14 +64,14 @@ jobs:
 
       - name: Build docs
         run: |
-          pnpm install
+          pnpm install --frozen-lockfile
           pnpm run build:docs --quiet
 
       - name: Setup Pages
         uses: actions/configure-pages@v6.0.0
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5.0.0
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: './storybook-static'
 

@@ -11,7 +11,7 @@ on:
 jobs:
   build-publish:
 
-    runs-on: echoja-react-expandable-text-linux
+    runs-on: ubuntu-latest
 
     steps:
       - name: Cancel Workflow Action
@@ -50,7 +50,7 @@ jobs:
 
       - name: Run merge tasks
         run: |
-          pnpm install
+          pnpm install --frozen-lockfile
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     timeout-minutes: 20
 
